@@ -1,0 +1,659 @@
+{
+	"info": {
+		"_postman_id": "992538b2-5eca-4292-9c5e-f4a0beb744ed",
+		"name": "WordPress API Practice",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33970008"
+	},
+	"item": [
+		{
+			"name": "Get posts",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Create Post",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "7X80 vHhP nsJP Y0cL 9Ka2 upeO",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "apiadmin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"My First API Post\",\r\n  \"content\": \"This is a test post created via API\",\r\n  \"status\": \"publish\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/posts",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify Create tag details",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"tags\": [4]\r\n}\r\n"
+				},
+				"url": {
+					"raw": "{{base_url}}/wp-json/wp/v2/posts/4",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts",
+						"4"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Short Story Request",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "7X80 vHhP nsJP Y0cL 9Ka2 upeO",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "apiadmin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"The Hare and the Tortoise\",\r\n  \"content\": \"Once, there was a hare who was best friends with a tortoise. The hare was very proud of how fast he could run, so one day, he challenged the tortoise to a race. The tortoise agreed, even though everyone thought he was way too slow to win. The race began, and the hare raced so fast that he was far ahead of the tortoise.\\n\\nFeeling confident, the hare decided to take a nap under a tree while the tortoise kept going, step by step. When the hare woke up, he was shocked to see the tortoise crossing the finish line. The tortoise had won the race!\\n\\nMoral of the story: It does not matter how fast or strong you are—what matters is being steady and never giving up. And do not be too proud; it can cause trouble!\",\r\n  \"status\": \"publish\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/posts",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Category",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Fables\",\r\n  \"description\": \"Short moral stories\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/wp-json/wp/v2/categories",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"categories"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Tag",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"animals\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/wp-json/wp/v2/tags",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"tags"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify create tag",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/wp-json/wp/v2/tags",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"tags"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Attach Media to another post",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"content\": \"<p>Here is my first post.</p><img src='http://wp-api-practice.local/wp-content/uploads/2025/09/download-1-1.jpg' />\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/posts/6",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts",
+						"6"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Attach Tag to That Post",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"tags\": [4]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/posts/8",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts",
+						"8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create a Comment",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"post\": 8,\r\n  \"content\": \"This is a test comment created through API.\",\r\n  \"author_name\": \"QA Tester\",\r\n  \"author_email\": \"qa@example.com\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/comments",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"comments"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Approve the Comment",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"status\": \"approve\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/comments/2",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"comments",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Media",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "postman-cloud:///1f09b93e-3984-43b0-a1da-009b4f2578da"
+						},
+						{
+							"key": "title",
+							"value": "Hare Image",
+							"type": "text"
+						},
+						{
+							"key": "caption",
+							"value": "Uploaded via REST API",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/media",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"media"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Attach media to wp",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"featured_media\": 11\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/posts/8",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts",
+						"8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "attach the media to a post",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"featured_media\": 11\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/posts/8",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts",
+						"8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Media -1",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "postman-cloud:///1f09b9b2-45a7-46f0-9fbf-1e271d82837d"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/media",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"media"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create New Author User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"username\": \"testauthor\",\r\n  \"name\": \"Test Author\",\r\n  \"email\": \"testauthor@example.com\",\r\n  \"roles\": [\"author\"],\r\n  \"password\": \"StrongPassword123\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/users",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update the User Name",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Test Author\",\r\n  \"first_name\": \"Test\",\r\n  \"last_name\": \"Author\",\r\n  \"nickname\": \"Test Author\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/users/2",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"users",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Existing Posts",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"The Hare and the Tortoise - Updated\",\r\n  \"content\": \"Updated content of the story...A Hare was making fun of the Tortoise one day for being so slow.\\n\\\"Do you ever get anywhere?\\\" he asked with a mocking laugh.\\n\\\"Yes,\\\" replied the Tortoise, \\\"and I get there sooner than you think. I'll run you a race and prove it.\\\"\\nThe Hare was much amused at the idea of running a race with the Tortoise, but for the fun of the thing he agreed. So the Fox, who had consented to act as judge, marked the distance and started the runners off.\\nThe Hare was soon far out of sight, and to make the Tortoise feel very deeply how ridiculous it was for him to try a race with a Hare, he lay down beside the course to take a nap until the Tortoise should catch up. The Tortoise meanwhile kept going slowly but steadily, and, after a time, passed the place where the Hare was sleeping. But the Hare slept on very peacefully; and when at last he did wake up, the Tortoise was near the goal. The Hare now ran his swiftest, but he could not overtake the Tortoise in time. The race is not always to the swift.\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/posts/8",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"posts",
+						"8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Soft Delete & Force Delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://wp-api-practice.local/wp-json/wp/v2/media/11?force=true",
+					"protocol": "http",
+					"host": [
+						"wp-api-practice",
+						"local"
+					],
+					"path": [
+						"wp-json",
+						"wp",
+						"v2",
+						"media",
+						"11"
+					],
+					"query": [
+						{
+							"key": "force",
+							"value": "true"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "7X80 vHhP nsJP Y0cL 9Ka2 upeO",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "apiadmin",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "{{base_url}}",
+			"value": ""
+		}
+	]
+}
